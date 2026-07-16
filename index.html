@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Void Racer - Jogo 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonte Orbitron para estilo futurista/cyberpunk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Tela de Carregamento / Menu Inicial -->
+        <div id="ui-menu" class="ui-screen">
+            <div class="glitch-wrapper">
+                <h1 class="game-title" data-text="NEON VOID RACER">NEON VOID RACER</h1>
+            </div>
+            <p class="game-subtitle">Pilote na velocidade da luz. Atire para abrir caminho.</p>
+            
+            <div class="menu-card glass-panel">
+                <h3>Controles</h3>
+                <div class="controls-info">
+                    <div class="control-key">A / D</div>
+                    <span>ou</span>
+                    <div class="control-key">← / →</div>
+                    <span>Mover lateralmente</span>
+                </div>
+                <div class="controls-info">
+                    <div class="control-key space-key">ESPAÇO</div>
+                    <span>Disparar Lasers</span>
+                </div>
+                <div class="controls-info">
+                    <div class="control-key">SHIFT</div>
+                    <span>Ativar Turbo (Quando disponível)</span>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-neon">INICIAR COMBATE</button>
+        </div>
+
+        <!-- Tela de Game Over -->
+        <div id="ui-gameover" class="ui-screen hidden">
+            <h1 class="gameover-title">CONEXÃO PERDIDA</h1>
+            <p class="gameover-reason">Você foi destruído no vazio do espaço.</p>
+            
+            <div class="score-card glass-panel">
+                <div class="score-stat">
+                    <span class="stat-label">DISTÂNCIA:</span>
+                    <span id="final-score" class="stat-value">0m</span>
+                </div>
+                <div class="score-stat">
+                    <span class="stat-label">RECORD:</span>
+                    <span id="high-score" class="stat-value">0m</span>
+                </div>
+            </div>
+
+            <button id="btn-restart" class="btn-neon">REINICIAR SISTEMAS</button>
+        </div>
+
+        <!-- HUD Durante o Jogo -->
+        <div id="ui-hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-panel glass-panel score-panel">
+                    <span class="hud-label">DISTÂNCIA</span>
+                    <span id="hud-score" class="hud-value">0000m</span>
+                </div>
+                <div class="hud-panel glass-panel speed-panel">
+                    <span class="hud-label">VELOCIDADE</span>
+                    <span id="hud-speed" class="hud-value">0 km/h</span>
+                </div>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="hud-panel glass-panel turbo-panel">
+                    <span class="hud-label">TURBO CORE</span>
+                    <div class="turbo-bar-container">
+                        <div id="turbo-bar" class="turbo-bar-fill"></div>
+                    </div>
+                    <span id="turbo-status" class="turbo-status-text">SHIFT PARA ATIVAR</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas do Three.js -->
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- Bibliotecas e Scripts (Three.js + Postprocessing Bloom) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
